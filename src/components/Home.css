@@ -1,0 +1,152 @@
+.home {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 64px 16px 48px;
+}
+
+.home-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.home-header h1 {
+  font-size: clamp(40px, 8vw, 60px);
+  line-height: 1.1;
+}
+
+.home-header p {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-clue);
+  font-size: 20px;
+}
+
+.home-section {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+
+.home-section h2 {
+  margin-bottom: 1rem;
+  font-size: 28px;
+}
+
+.home-section p {
+  margin: 0 0 1rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  border: 1px solid rgba(201, 159, 87, 0.5);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.resume-label {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resume-title {
+  font-weight: 600;
+}
+
+.file-drop {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 28px 16px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.file-drop:hover,
+.file-drop.dragging {
+  border-color: var(--text);
+  background: var(--surface);
+}
+
+.file-drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.file-drop:focus-within .button {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.game-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.game-list li:first-child {
+  padding-top: 0;
+}
+
+.game-info {
+  min-width: 0;
+}
+
+.game-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.home .empty {
+  margin: 0;
+}
+
+.home .fine-print {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

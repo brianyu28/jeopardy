@@ -1,0 +1,202 @@
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 8px;
+}
+
+.game-screen.centered {
+  align-items: center;
+  justify-content: center;
+}
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 2.5rem 0.5rem 0.25rem;
+  font-size: 0.85rem;
+}
+
+.game-screen.centered .game-footer {
+  align-self: stretch;
+}
+
+/* ---- Category introductions ---- */
+
+.category-intro {
+  position: relative;
+  height: var(--stage-height);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.category-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  background: var(--blue);
+  text-align: center;
+}
+
+.category-name {
+  font-family: var(--font-board);
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.slide-in {
+  animation: category-slide-in 1000ms ease both;
+}
+
+.slide-out {
+  animation: category-slide-out 1000ms ease both;
+}
+
+@keyframes category-slide-in {
+  from {
+    transform: translateX(110%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes category-slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-110%);
+  }
+}
+
+/* ---- Board ---- */
+
+.board {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 3px solid black;
+  background: var(--blue);
+  text-shadow: 2px 2px black;
+}
+
+.board th,
+.board td {
+  border: 5px solid black;
+  padding: clamp(8px, 1.4vw, 20px);
+  text-align: center;
+}
+
+.board-category {
+  font-family: var(--font-board);
+  font-size: clamp(14px, 1.9vw, 28px);
+  font-weight: normal;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.board-clue {
+  height: clamp(64px, 11vh, 105px);
+  color: var(--gold);
+  font-family: var(--font-board);
+  font-size: clamp(26px, 3.5vw, 50px);
+}
+
+.board td.board-clue {
+  padding: 0;
+}
+
+.board-clue button {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+}
+
+.board-clue button:hover:not(:disabled) {
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.proceed {
+  display: block;
+  width: min(500px, 100%);
+  margin: 10px auto;
+  padding: 0.5em;
+  border: none;
+  background: var(--blue);
+  font-size: clamp(20px, 2.2vw, 28px);
+}
+
+.proceed:hover:not(:disabled) {
+  border: none;
+  background: var(--blue-bright);
+}
+
+/* ---- Clues and Final Jeopardy ---- */
+
+.clue {
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.clue-label {
+  padding: 10px;
+  font-family: var(--font-clue);
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.clue-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--stage-height);
+  padding: 20px 4%;
+  background: var(--blue);
+  font-family: var(--font-clue);
+  font-size: clamp(26px, 3.6vw, 50px);
+  font-weight: bold;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.clue-card.daily-double {
+  font-size: clamp(48px, 6.5vw, 90px);
+}
+
+.clue-card.final-category {
+  font-family: var(--font-board);
+  font-size: clamp(48px, 6.5vw, 90px);
+  font-weight: normal;
+}
+
+/* ---- Results ---- */
+
+.results {
+  align-items: center;
+  gap: 2rem;
+  padding-top: 8vh;
+}
+
+.results h1 {
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.results .scoreboard {
+  align-self: stretch;
+}

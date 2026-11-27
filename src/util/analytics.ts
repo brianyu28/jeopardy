@@ -1,25 +1,13 @@
 import ReactGA from "react-ga4";
 
-ReactGA.initialize("G-DCXEXKQE2B");
+const enabled = import.meta.env.PROD;
 
-const logAnalytics = process.env.NODE_ENV !== "development";
-
-
-export const logEvent = (action: string) => {
-    if (logAnalytics) {
-        ReactGA.event({
-            category: "Game",
-            action,
-        });
-    }
+if (enabled) {
+  ReactGA.initialize("G-DCXEXKQE2B");
 }
 
-export const logEventWithLabel = (action: string, label: string) => {
-    if (logAnalytics) {
-        ReactGA.event({
-            category: "Game",
-            action,
-            label,
-        });
-    }
+export function logEvent(action: string, label?: string) {
+  if (enabled) {
+    ReactGA.event({ category: "Game", action, label });
+  }
 }

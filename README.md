@@ -1,5 +1,27 @@
 # Jeopardy Player
 
+Play custom Jeopardy games in the browser. Make a game in the built-in editor, or download the
+[configuration file](public/sample_game.json), fill in your clues, and upload it.
+
+Games made in the editor are saved in the browser's local storage, and so is the game in
+progress, so refreshing the page mid-game picks up where you left off. Any game can be downloaded
+as a `game.json` file in the format below.
+
+Add `?game=sample` to the URL to start a built-in game right away (see `PRELOADED_GAMES` in
+`src/components/App.tsx`).
+
+## Development
+
+Requires Node 22.12 or later.
+
+```bash
+npm install
+npm run dev      # start a local dev server
+npm test         # run the tests
+npm run lint     # check code with ESLint
+npm run build    # type-check and build the static site into dist/
+```
+
 ## `game.json` specification
 
 `game.json` must have the following keys.

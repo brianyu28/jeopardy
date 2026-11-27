@@ -1,0 +1,71 @@
+.player-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: min(440px, 100%);
+  margin: auto 0;
+  text-align: center;
+}
+
+.player-setup h1 {
+  font-size: 48px;
+}
+
+.player-setup-game {
+  margin: 0 0 -0.75rem;
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.player-setup .muted {
+  margin: 0;
+}
+
+.player-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35em 0.4em 0.35em 0.9em;
+  border-radius: 999px;
+  background: var(--blue);
+  font-weight: 600;
+}
+
+.player-list button {
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.player-list button:hover:not(:disabled) {
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.player-form {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.player-form button {
+  flex-shrink: 0;
+}

@@ -1,0 +1,5 @@
+dist
+.wrangler
+package-lock.json
+public/games
+build

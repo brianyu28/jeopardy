@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serves the static build in dist/ with no server code.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jeopardy",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+  },
+}

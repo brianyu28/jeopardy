@@ -1,9 +1,203 @@
+/* Fira Code is used by games that style code with the "code" class. */
+@import url("https://fonts.googleapis.com/css?family=Fira+Code&display=swap");
+
 @font-face {
   font-family: "Swiss921";
-  src: local("Swiss921"), url(./fonts/Swiss921-BT_43276.ttf) format("truetype");
+  src:
+    local("Swiss921"),
+    url(./fonts/Swiss921-BT_43276.ttf) format("truetype");
 }
 
 @font-face {
   font-family: "Korinna";
-  src: local("Korinna"), url(./fonts/korinna.ttf) format("truetype");
+  src:
+    local("Korinna"),
+    url(./fonts/korinna.ttf) format("truetype");
+}
+
+:root {
+  --blue: #001699;
+  --blue-bright: #1a33c7;
+  --gold: #c99f57;
+  --green: #21942a;
+  --red: #b53f18;
+  --bg: #000;
+  --surface: #0e1120;
+  --surface-raised: #171b30;
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.6);
+  --radius: 8px;
+
+  --font-board: "Swiss921", sans-serif;
+  --font-clue: "Korinna", serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Height of the category, clue and Final Jeopardy screens. */
+  --stage-height: clamp(360px, 64vh, 800px);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-clue);
+  font-weight: normal;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: #ff8a65;
+}
+
+/* ---- Buttons ---- */
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.55em 1.1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: #222845;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button:focus-visible,
+.button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button.primary,
+.button.primary {
+  border-color: transparent;
+  background: var(--blue);
+}
+
+button.primary:hover:not(:disabled),
+.button.primary:hover {
+  border-color: transparent;
+  background: var(--blue-bright);
+}
+
+button.small,
+.button.small {
+  padding: 0.35em 0.75em;
+  font-size: 0.85rem;
+}
+
+button.large {
+  padding: 0.75em 2em;
+  font-size: 1.1rem;
+}
+
+button.danger {
+  color: #ff8a65;
+}
+
+.text-button {
+  padding: 0.3em 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+}
+
+.text-button:hover:not(:disabled) {
+  border: none;
+  background: none;
+  color: var(--text);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---- Form fields ---- */
+
+input[type="text"],
+input[type="number"],
+input:not([type]),
+textarea {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Used inside HTML clues, e.g. <span class='code'>. */
+.code {
+  font-family: "Consolas", "Fira Code", monospace;
+  text-transform: none;
+}
+
+.code-lines {
+  list-style-type: none;
+  font-family: "Consolas", "Fira Code", monospace;
+  text-transform: none;
+  text-align: left;
 }
